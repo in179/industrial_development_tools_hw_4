@@ -1,0 +1,12 @@
+[Unit]
+Description=HW4 Web Server
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m http.server 80 --bind 0.0.0.0 --directory /var/www/hw4
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
